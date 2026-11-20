@@ -1,4 +1,4 @@
-# Third Party License Information
+# Third-Party License Information
 
 Some modules in Pyomo contain software derived from other projects.
 This software is included in accordance with their original licenses:
@@ -169,7 +169,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ## PyUtilib
 
-Copyright 2008 Sandia Corporation. Under the terms of Contract
+Copyright (c) 2008 Sandia Corporation. Under the terms of Contract
 DE-AC04-94AL85000 with Sandia Corporation, the U.S. Government retains
 certain rights in this software.
 
