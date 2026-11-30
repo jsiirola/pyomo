@@ -580,10 +580,10 @@ class TestCase(_unittest.TestCase):
     # the warnings.
     __doc__ += (
         re.sub(
-            r'^( +)(\* +[^:]+:) *',
-            r'\n\1\2\n\1    ',
+            r'\n( *)([*][^:\n]+:) *([^\n]+)\n( *)',
+            r'\n\n\1\2\n\4\3\n\4',
             _unittest.TestCase.__doc__.rstrip(),
-            flags=re.M,
+            flags=re.S,
         )
         + "\n\n"
     )
