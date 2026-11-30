@@ -562,12 +562,14 @@ class TestCase(_unittest.TestCase):
     additional functionality:
 
     * additional assertions:
-       - :py:meth:`~TestCase.assertStructuredAlmostEqual`
-       - :py:meth:`assertExpressionsEqual`
-       - :py:meth:`assertExpressionsStructurallyEqual`
+
+      - :py:meth:`~TestCase.assertStructuredAlmostEqual`
+      - :py:meth:`assertExpressionsEqual`
+      - :py:meth:`assertExpressionsStructurallyEqual`
 
     * updated assertions:
-       - :py:meth:`assertRaisesRegex`
+
+      - :py:meth:`assertRaisesRegex`
 
     :py:class:`unittest.TestCase` documentation
     -------------------------------------------
