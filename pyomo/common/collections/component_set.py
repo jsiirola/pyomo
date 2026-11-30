@@ -38,17 +38,17 @@ def _rehash_keys(keygen, encode, val):
 class ComponentSet(AutoSlots.Mixin, MutableSet):
     """Set that admits unhashable objects.
 
-    This class is a replacement for :py:`set` that allows Pyomo modeling
+    This class is a replacement for :class:`set` that allows Pyomo modeling
     components to be used as entries. The underlying hash is based on
-    the Python :py:`id()` of the object, which gets around the problem
-    of hashing subclasses of :py:class:`NumericValue`. This class is
+    the Python :func:`id()` of the object, which gets around the problem
+    of hashing subclasses of :class:`NumericValue`. This class is
     meant for creating sets of Pyomo components.
 
     References to objects are kept around as long as they
     are entries in the container, so there is no need to
     worry about id() collisions.
 
-    This class leverages :py:class:`AutoSlots` to update any id() keys
+    This class leverages :class:`AutoSlots` to update any id() keys
     during pickling, restoration, or deepcopying.
 
     .. warning::
@@ -144,12 +144,12 @@ class ComponentSet(AutoSlots.Mixin, MutableSet):
 
 
 class ObjectIdSet(ComponentSet):
-    """A faster version of :py:class:`ComponentSet`
+    """A faster version of :class:`ComponentSet`
 
-    :py:class:`ObjectIdSet` is a lighter-weight version of
-    :py:class:`ComponentSet`.  By unconditionally using :py:`id()` to
+    :class:`ObjectIdSet` is a lighter-weight version of
+    :class:`ComponentSet`.  By unconditionally using :func:`id()` to
     hash all members, this class performs approximately 50% faster than
-    :py:class:`ComponentSet` at the expense of being slightly more
+    :class:`ComponentSet` at the expense of being slightly more
     fragile.
 
     It is _strongly_ recommended to only store Pyomo components in
@@ -158,7 +158,7 @@ class ObjectIdSet(ComponentSet):
     .. warning::
 
        **DO NOT** store objects that do not return persistent
-       :py:func:`id()` values.  In particular, avoid certain immutable
+       :func:`id()` values.  In particular, avoid certain immutable
        data types like :class:`tuple` or other immutable objects,
        strings, and long integers.  Doing so may result in failed
        lookups or duplicate entries.

@@ -98,10 +98,10 @@ class ComponentMap_values(Set):
 class ComponentMap(AutoSlots.Mixin, MutableMapping):
     """Mapping that admits unhashable objects as keys
 
-    This class is a replacement for :py:`dict` that allows Pyomo
+    This class is a replacement for :class:`dict` that allows Pyomo
     modeling components to be used as keys. The underlying mapping is
-    based on the Python :py:`id()` of the object, which gets around the
-    problem of hashing subclasses of :py:class:`NumericValue`. This
+    based on the Python :func:`id()` of the object, which gets around the
+    problem of hashing subclasses of :class:`NumericValue`. This
     class is meant for creating mappings from Pyomo components to
     values.
 
@@ -109,7 +109,7 @@ class ComponentMap(AutoSlots.Mixin, MutableMapping):
     has a corresponding entry in the container, so there is
     no need to worry about id() collisions.
 
-    This class leverages :py:class:`AutoSlots` to update any id() keys
+    This class leverages :class:`AutoSlots` to update any id() keys
     during pickling, restoration, or deepcopying.
 
     .. warning::
@@ -249,11 +249,11 @@ class ComponentMap(AutoSlots.Mixin, MutableMapping):
 
 
 class DefaultComponentMap(ComponentMap):
-    """A :py:class:`defaultdict` admitting Pyomo Components as keys
+    """A :class:`defaultdict` admitting Pyomo Components as keys
 
     This class is a replacement for defaultdict that allows Pyomo
     modeling components to be used as entry keys. The base
-    implementation builds on :py:class:`ComponentMap`.
+    implementation builds on :class:`ComponentMap`.
 
     """
 
@@ -281,12 +281,12 @@ class DefaultComponentMap(ComponentMap):
 
 
 class ObjectIdMap(ComponentMap):
-    """A faster version of :py:class:`ComponentMap`
+    """A faster version of :class:`ComponentMap`
 
-    :py:class:`ObjectIdMap` is a lighter-weight version of
-    :py:class:`ComponentMap`.  By unconditionally using :py:`id()` to
+    :class:`ObjectIdMap` is a lighter-weight version of
+    :class:`ComponentMap`.  By unconditionally using :func:`id()` to
     generate all keys, this class performs approximately 50% faster than
-    :py:class:`ComponentMap` at the expense of being slightly more
+    :class:`ComponentMap` at the expense of being slightly more
     fragile.
 
     It is _strongly_ recommended to only use Pyomo components as
@@ -295,7 +295,7 @@ class ObjectIdMap(ComponentMap):
     .. warning::
 
        **DO NOT** store keys that do not return persistent
-       :py:func:`id()` values.  In particular, avoid certain immutable
+       :func:`id()` values.  In particular, avoid certain immutable
        data types like :class:`tuple` or other immutable objects,
        strings, and long integers.  Doing so may result in failed
        lookups or duplicate entries.
