@@ -641,21 +641,21 @@ def categorize_valid_components(
     sort: bool or SortComponents
         The sorting flag to pass to the block walkers
 
-    valid: Set[type]
+    valid: set[type]
         The set of "valid" component types.  These are ignored by the
         categorizer.
 
-    targets: Set[type]
+    targets: set[type]
         The set of component types to "collect".  Blocks with components
         in the `targets` set will be returned in the `component_map`
 
     Returns
     -------
-    component_map: Dict[type, List[BlockData]]
+    component_map: dict[type, list[BlockData]]
         A dict mapping component type to a list of block data
         objects that contain declared component of that type.
 
-    unrecognized: Dict[type, List[ComponentData]]
+    unrecognized: dict[type, list[ComponentData]]
         A dict mapping unrecognized component types to a (non-empty)
         list of component data objects found on the model.
 
